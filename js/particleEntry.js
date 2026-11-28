@@ -50,9 +50,11 @@ class ParticleSystem3D {
     const navEntries = performance.getEntriesByType("navigation");
     const navType = navEntries.length > 0 ? navEntries[0].type : "navigate";
     // "back_forward" = browser Back/Forward button; "navigate" = link click
-    const isFromInternal = document.referrer.includes('certifications.html') || 
-                           document.referrer.includes('projects.html') || 
-                           document.referrer.includes('home.html');
+    const isFromInternal = document.referrer.includes('certifications') ||
+                           document.referrer.includes('projects') ||
+                           document.referrer.includes('certification') ||
+                           document.referrer.includes('project') ||
+                           document.referrer.includes('home');
     const hasHash = !!window.location.hash;
     const isBackNavigation = navType === "back_forward";
 

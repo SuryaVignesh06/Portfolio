@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+body {
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 44%, #372125 0, #161116 48%, #0b0c0f 79%);
+  color: #f3d9d4;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+.lost-page { width: min(90%, 650px); padding-block: 50px; text-align: center; }
+.crt {
+  display: grid;
+  grid-template-columns: 1fr 12%;
+  align-items: stretch;
+  gap: 4%;
+  padding: 5%;
+  border: 1px solid #6f4a44;
+  border-radius: 8% / 11%;
+  background: linear-gradient(143deg, #704c43, #302027 53%, #20161b);
+  box-shadow: 0 24px 80px #000b, 0 0 70px #ae24242f, inset 0 0 18px #11070caa;
+}
+.crt-screen {
+  display: grid;
+  align-content: center;
+  position: relative;
+  min-height: clamp(205px, 41vw, 344px);
+  overflow: hidden;
+  border-radius: 14% / 17%;
+  border: 5px solid #211318;
+  background: radial-gradient(ellipse at center, #d92d20, #ad1e1b 52%, #4c121d 92%);
+  color: #fff2db;
+  text-shadow: 0 0 15px #ffd1a1;
+  box-shadow: inset 0 0 37px #200208dc, 0 0 23px #e72c2450;
+  font-family: "Courier New", monospace;
+}
+.crt-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 3px, #450e1e55 4px 5px);
+}
+.crt-screen p { margin: 0; font-size: clamp(.65rem, 2.3vw, .92rem); letter-spacing: .2em; text-transform: uppercase; }
+.crt-screen h1 { margin: .07em 0 0; font-size: clamp(3.6rem, 15vw, 8.5rem); line-height: .88; letter-spacing: -.11em; }
+.crt-screen h1 span { display: block; margin: .5em 0 0; font-size: clamp(.77rem, 3vw, 1.35rem); letter-spacing: .03em; }
+.crt-controls { display: grid; align-content: center; justify-items: center; gap: 9px; }
+.crt-controls i { width: 60%; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(135deg,#715352,#251921); box-shadow: 2px 2px 0 #160e13; }
+.crt-controls i:last-child { width: 5px; background: #ff7762; box-shadow: 0 0 10px #ed4841; }
+.lost-page > p { margin-top: 2rem; color: #dfc1bd; }
+.lost-page > a { color: #ffe2d5; text-underline-offset: 5px; }
+.lost-page > a:focus-visible { outline: 2px solid #ffe2d5; outline-offset: 6px; }
