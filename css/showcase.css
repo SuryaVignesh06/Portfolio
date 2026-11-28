@@ -344,6 +344,18 @@ html { scroll-padding: 24px 0 100px; }
   backdrop-filter: blur(22px);
 }
 .site-nav .button { border-radius: 999px; }
+.nav-back-to-top {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  background: #ffffff0d;
+  color: #fff;
+}
+.nav-back-to-top:hover { background: #ffffff26; }
+.nav-back-to-top:focus-visible { outline-offset: -4px; }
 .site-nav nav { color: #efefef; }
 .site-nav nav a {
   position: relative;
