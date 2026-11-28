@@ -6,7 +6,13 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#110f11">
   <title>404 · Signal lost — Venkat Surya Vignesh</title>
-  <link rel="stylesheet" href="/css/not-found.css">
+  <script>
+    // A 404 can be served from any depth, so relative assets need the site root.
+    const base = document.createElement('base');
+    base.href = location.hostname === 'suryavignesh06.github.io' ? '/Portfolio/' : '/';
+    document.head.append(base);
+  </script>
+  <link rel="stylesheet" href="css/not-found.css">
 </head>
 <body>
   <main class="lost-page">
@@ -18,7 +24,7 @@
       <div class="crt-controls" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
     <p>The page you requested is missing.</p>
-    <a href="/home">← Back to portfolio</a>
+    <a href="./">← Back to portfolio</a>
   </main>
 </body>
 </html>

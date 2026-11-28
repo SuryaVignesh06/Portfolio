@@ -434,7 +434,7 @@ html { scroll-padding: 24px 0 100px; }
   flex: none;
   width: var(--sprite-size, 150px);
   aspect-ratio: 4 / 5;
-  background: #000 url('/images/sakhi-mascot.png') 0 center / 300% auto no-repeat;
+  background: #000 url('../images/sakhi-mascot.png') 0 center / 300% auto no-repeat;
   animation: sakhi-blink 4.8s steps(1) infinite;
 }
 @keyframes sakhi-blink { 0%, 76%, 87%, 100% { background-position-x: 0; } 77%, 84% { background-position-x: 50%; } 85% { background-position-x: 100%; } }

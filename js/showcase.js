@@ -293,15 +293,16 @@
       navLinks.forEach(link => {
         const match = link.getAttribute('href') === targetHref;
         link.classList.toggle('is-active', match);
-        if (match) link.setAttribute('aria-current', targetHref === '/home' ? 'page' : 'location');
+        if (match) link.setAttribute('aria-current', hero ? 'location' : 'page');
         else link.removeAttribute('aria-current');
       });
     }
 
     function updateActiveNav() {
       if (!hero) {
-        const path = location.pathname.replace(/\/$/, '') || '/home';
-        const match = navLinks.find(a => a.getAttribute('href') === path);
+        const normalizePath = path => path.replace(/\/$/, '').replace(/\.html$/, '');
+        const path = normalizePath(location.pathname);
+        const match = navLinks.find(link => !link.hash && normalizePath(link.pathname) === path);
         setActiveHref(match ? match.getAttribute('href') : null);
         return;
       }
