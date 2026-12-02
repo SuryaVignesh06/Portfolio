@@ -62,17 +62,45 @@
     const quoteObserver = new ResizeObserver(fitHeroQuote);
     quoteObserver.observe(cover);
     document.fonts.ready.then(fitHeroQuote);
-    // One wheel gesture advances one scene; a quiet gap separates trackpad gestures.
-    const stops = [0, .42, .86, 1.35, 1.84, 2.16];
+    // Single-scroll stops: Hero cover -> PORTFOLIO -> AI Engineer -> UI/UX Designer -> Next section (#about)
+    const getStops = () => {
+      const vh = Math.max(1, sticky.clientHeight);
+      const nextSectionStop = Math.max(1.65, hero.offsetHeight / vh);
+      return [0, .32, .84, 1.34, nextSectionStop];
+    };
     let lastWheelEvent = -Infinity;
-    let gestureConsumed = false;
+    let wheelCooldownUntil = 0;
     let wheelDistance = 0;
     let pending = false;
     let destination;
+    let scrollTweenRaf = 0;
+
+    function animateScrollTo(targetY, duration = 380) {
+      cancelAnimationFrame(scrollTweenRaf);
+      const startY = window.scrollY;
+      const delta = targetY - startY;
+      if (Math.abs(delta) < 1) {
+        window.scrollTo(0, targetY);
+        destination = undefined;
+        return;
+      }
+      const startTime = performance.now();
+      const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+      function tick(now) {
+        const p = Math.min(1, (now - startTime) / duration);
+        window.scrollTo({ top: startY + delta * easeOutCubic(p), behavior: 'instant' });
+        if (p < 1) {
+          scrollTweenRaf = requestAnimationFrame(tick);
+        } else {
+          destination = undefined;
+        }
+      }
+      scrollTweenRaf = requestAnimationFrame(tick);
+    }
 
     function goToStop(stop) {
       destination = stop;
-      window.scrollTo({ top: stop * sticky.clientHeight, behavior: 'smooth' });
+      animateScrollTo(stop * sticky.clientHeight, 380);
     }
 
     function drawHero() {
@@ -96,27 +124,31 @@
         return;
       }
 
-      const page = Math.max(0, -hero.getBoundingClientRect().top / sticky.clientHeight);
-      if (destination !== undefined && Math.abs(page - destination) < .015) destination = undefined;
-      const fade = limit(page / .34);
-      cover.style.opacity = 1 - limit((page - .06) / .27);
+      const page = Math.max(0, -hero.getBoundingClientRect().top / Math.max(1, sticky.clientHeight));
+      const fade = limit(page / .26);
+      cover.style.opacity = 1 - limit((page - .04) / .22);
       cover.inert = fade === 1;
-      portrait.style.setProperty('--portrait-scale', 1 - fade * .32);
-      portrait.style.setProperty('--portrait-y', `${fade * 45}px`);
+      portrait.style.setProperty('--portrait-scale', 1 - fade * .28);
+      portrait.style.setProperty('--portrait-y', `${fade * 36}px`);
       portrait.style.opacity = 1 - fade;
-      const titleIn = limit((page - .11) / .23);
-      const titleOut = 1 - limit((page - .46) / .13);
-      const pixelating = drawPixels?.(limit((page - .46) / .37), sticky);
+      const titleIn = limit((page - .08) / .20);
+      const titleOut = 1 - limit((page - .44) / .13);
+      const pixelating = drawPixels?.(limit((page - .44) / .34), sticky);
       foregroundTitle.style.opacity = pixelating ? 0 : titleIn * titleOut;
-      foregroundTitle.style.scale = String(.94 + .06 * titleIn);
+      foregroundTitle.style.scale = String(.95 + .05 * titleIn);
 
-      const beats = [[.58, 1.09], [1.09, 1.59], [1.59, 2.28]];
+      const beats = [[.52, 1.08], [1.08, 1.88]];
       chapters.forEach((chapter, index) => {
-        const [start, end] = beats[index];
-        const entry = limit((page - start) / .12);
-        const exit = limit((end - page) / .1);
+        const beat = beats[index];
+        if (!beat) {
+          chapter.style.opacity = 0;
+          return;
+        }
+        const [start, end] = beat;
+        const entry = limit((page - start) / .11);
+        const exit = limit((end - page) / .12);
         chapter.style.opacity = pixelating && index === 0 ? 0 : Math.min(entry, exit);
-        chapter.style.transform = `translateY(${(1 - entry) * 38}px)`;
+        chapter.style.transform = `translate3d(0, ${(1 - entry) * 32}px, 0)`;
       });
     }
 
@@ -127,41 +159,55 @@
       }
     }, { passive: true });
     addEventListener('resize', drawHero);
-    addEventListener('hashchange', () => { destination = undefined; });
+    addEventListener('hashchange', () => {
+      cancelAnimationFrame(scrollTweenRaf);
+      destination = undefined;
+    });
     motion.addEventListener('change', drawHero);
     function nextStop(page, direction) {
+      const stops = getStops();
       return direction > 0
-        ? stops.find(stop => stop > page + .02)
-        : [...stops].reverse().find(stop => stop < page - .02);
+        ? stops.find(stop => stop > page + .03)
+        : [...stops].reverse().find(stop => stop < page - .03);
     }
     addEventListener('wheel', event => {
       if (motion.matches || event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-      const actualPage = Math.max(0, scrollY / sticky.clientHeight);
-      if (actualPage > stops.at(-1) + .02) destination = undefined;
+      const vh = Math.max(1, sticky.clientHeight);
+      const stops = getStops();
+      const lastStop = stops.at(-1);
+      const actualPage = Math.max(0, scrollY / vh);
+      if (actualPage > lastStop + .04) {
+        destination = undefined;
+        return;
+      }
       const page = destination ?? actualPage;
       const direction = Math.sign(event.deltaY);
-      if (!direction || page > stops.at(-1) + .02 || (page < .02 && direction < 0)) return;
+      if (!direction || (page < .02 && direction < 0)) return;
+      if (direction > 0 && actualPage >= lastStop - .02) return;
+
       const now = performance.now();
-      if (now - lastWheelEvent > 120) {
-        gestureConsumed = false;
+      if (now - lastWheelEvent > 95) {
         wheelDistance = 0;
       }
       lastWheelEvent = now;
-      if (!gestureConsumed && direction > 0 && page >= stops.at(-1) - .02) return;
+
       event.preventDefault();
-      if (gestureConsumed) return;
-      wheelDistance += Math.abs(event.deltaY) * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? sticky.clientHeight : 1);
-      if (wheelDistance < 18) return;
+      if (now < wheelCooldownUntil) return;
+
+      wheelDistance += Math.abs(event.deltaY) * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? vh : 1);
+      if (wheelDistance < 12) return;
       const next = nextStop(page, direction);
       if (next === undefined) return;
-      gestureConsumed = true;
+      wheelCooldownUntil = now + 340;
+      wheelDistance = 0;
       goToStop(next);
     }, { passive: false });
     addEventListener('keydown', event => {
       if (motion.matches || event.repeat || event.defaultPrevented || !['PageDown', 'PageUp'].includes(event.key)) return;
       if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]')) return;
-      const page = destination ?? scrollY / sticky.clientHeight;
-      if (page > stops.at(-1) + .02) return;
+      const stops = getStops();
+      const page = destination ?? scrollY / Math.max(1, sticky.clientHeight);
+      if (page > stops.at(-1) + .04) return;
       const next = nextStop(page, event.key === 'PageDown' ? 1 : -1);
       if (next === undefined) return;
       event.preventDefault();
@@ -170,18 +216,67 @@
     drawHero();
   }
 
-  if ('IntersectionObserver' in window) {
-    const reveals = new IntersectionObserver(entries => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (!isIntersecting) return;
-        target.classList.remove('awaiting');
-        reveals.unobserve(target);
+  const revealGroups = [
+    ['.intro .eyebrow', '.intro h2', '.intro-copy p', '.intro .actions', '.pixel-parade'],
+    ['#sakhi-preview', '.sakhi-showcase-actions'],
+    ['#open-source .eyebrow', '#open-source h2', '#open-source .source-row'],
+    ['#experience .career-heading', '#experience .career-entry', '#experience .experience-text-loop'],
+    ['#work .work-heading .eyebrow', '#work .work-heading h2', '#work .work-accordion-wrap'],
+    ['#certificates .career-heading', '#featured-certificates', '#certificates .certificate-actions'],
+    ['#footer .footer-main > div', '#footer .footer-bottom'],
+    ['.section-header h2', '.talk-page h1', '.talk-page form', '.archive-intro h1', '.archive-toolbar'],
+  ];
+
+  const revealTargets = [];
+  revealGroups.forEach(selectors => {
+    let idx = 0;
+    selectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(element => {
+        if (element.closest('#skills')) return;
+        element.classList.add('reveal', 'awaiting');
+        element.style.setProperty('--reveal-delay', `${Math.min(idx * 90, 320)}ms`);
+        revealTargets.push(element);
+        idx++;
       });
-    }, { threshold: .12 });
-    document.querySelectorAll('.intro h2, .intro-copy p, .section-header h2, .expertise h2, .source h2, .source-copy h3, .sakhi-showcase h2').forEach(element => {
-      element.classList.add('reveal', 'awaiting');
-      reveals.observe(element);
     });
+  });
+
+  if (revealTargets.length && !motion.matches) {
+    const showElement = (el) => {
+      el.classList.remove('awaiting');
+    };
+
+    const reveals = 'IntersectionObserver' in window
+      ? new IntersectionObserver(entries => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) return;
+          showElement(target);
+          reveals.unobserve(target);
+        });
+      }, { threshold: 0.01, rootMargin: '0px 0px 20px 0px' })
+      : null;
+
+    revealTargets.forEach(el => {
+      if (reveals) reveals.observe(el);
+      else showElement(el);
+    });
+
+    // Guarantee elements already in or above the viewport reveal cleanly
+    const sweepVisible = () => {
+      const limitY = window.innerHeight + 20;
+      for (const el of revealTargets) {
+        if (!el.classList.contains('awaiting')) continue;
+        if (el.getBoundingClientRect().top <= limitY) {
+          showElement(el);
+          reveals?.unobserve(el);
+        }
+      }
+    };
+    requestAnimationFrame(sweepVisible);
+    addEventListener('scroll', sweepVisible, { passive: true });
+    addEventListener('hashchange', () => setTimeout(sweepVisible, 60));
+  } else {
+    revealTargets.forEach(el => el.classList.remove('awaiting'));
   }
 
   const loop = document.querySelector('.sakhi-loop');

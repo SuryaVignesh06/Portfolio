@@ -46,7 +46,7 @@
       }
 
       const breakup = Math.sin(progress * Math.PI);
-      const cell = Math.round(2 + breakup * 16);
+      const cell = Math.round(5 + breakup * 15);
       const columns = Math.ceil(width / cell);
       const rows = Math.ceil(height / cell);
       sample.width = field.width = columns;
@@ -130,7 +130,6 @@
         { bottom: '18%', left: '4.5%', idx: 2 },
         { bottom: '12%', right: '5%', idx: 6 },
       ] },
-      { sel: '.showcase-footer', spots: [{ top: '18%', left: '4%', idx: 7 }, { top: '24%', right: '6%', idx: 0 }] },
     ];
     const items = [];
     targets.forEach(({ sel, spots }) => {

@@ -76,17 +76,89 @@ window.portfolioData = {
     }
   ],
   "certificates": [
-    {"title": "Python Programming", "description": "National Skill Development Corporation", "url": "https://drive.google.com/file/d/1fBc0RB6-Xq0LlnetRON1ujiG3yC0a9Wu/view?usp=sharing"},
-    {"title": "AI & UI/UX Internship", "description": "Orionac Pvt Ltd • AI Engineer & UI/UX Designer", "url": new URL("Orinac internship experience.pdf", portfolioRoot).href},
-    {"title": "CSS Web Development", "description": "Professional Certificate", "url": new URL("css certificate.pdf", portfolioRoot).href},
-    {"title": "Generative AI", "description": "Prompt Engineering & LLMs", "url": new URL("Genrative ai.pdf", portfolioRoot).href},
-    {"title": "AI for Brainstorming", "description": "Professional Certificate", "url": new URL("Ai for brainstroming.pdf", portfolioRoot).href},
-    {"title": "AI for Data Analysis", "description": "Professional Certificate", "url": new URL("Ai for data analysis.pdf", portfolioRoot).href},
-    {"title": "AI for Research & Insight", "description": "Professional Certificate", "url": new URL("Ai for research and insight.pdf", portfolioRoot).href},
-    {"title": "AI for Content Creation", "description": "Professional Certificate", "url": new URL("AI for Content creation.pdf", portfolioRoot).href},
-    {"title": "AI for Communication", "description": "Professional Certificate", "url": new URL("ai for communication.pdf", portfolioRoot).href},
-    {"title": "Java Programming", "description": "Advanced Certification", "url": "#"},
-    {"title": "Full Stack Development", "description": "Comprehensive Development", "url": "#"},
-    {"title": "Agentic AI", "description": "LLM Task Frameworks", "url": "#"}
+    {
+      "title": "AI & UI/UX Internship",
+      "platform": "Orionac Pvt. Ltd.",
+      "type": "Internship Certificate",
+      "date": "Feb – May 2026",
+      "description": "Internship completion certificate awarded by Orionac Pvt. Ltd. for contributing as an AI Engineer & UI/UX Designer across AI-powered applications and responsive interfaces.",
+      "image": new URL("images/certificates/orionac-internship.png", portfolioRoot).href,
+      "url": new URL("Orinac internship experience.pdf", portfolioRoot).href
+    },
+    {
+      "title": "Generative AI, LLM & RAG",
+      "platform": "GeeksforGeeks · Nation SkillUp",
+      "type": "Course Certificate",
+      "date": "2026",
+      "description": "Course completion certificate from GeeksforGeeks (Nation SkillUp) covering Generative AI architectures, Large Language Models, and Retrieval-Augmented Generation.",
+      "image": new URL("images/certificates/generative-ai.png", portfolioRoot).href,
+      "url": new URL("Genrative ai.pdf", portfolioRoot).href
+    },
+    {
+      "title": "Python Skill Up",
+      "platform": "GeeksforGeeks · Nation SkillUp",
+      "type": "Course Certificate",
+      "date": "2026",
+      "description": "Course completion certificate issued by GeeksforGeeks (Nation SkillUp) recognizing proficiency in Python programming fundamentals and problem solving.",
+      "image": new URL("images/certificates/python-nsdc.png", portfolioRoot).href,
+      "url": "https://drive.google.com/file/d/1fBc0RB6-Xq0LlnetRON1ujiG3yC0a9Wu/view?usp=sharing"
+    },
+    {
+      "title": "CSS (Basic)",
+      "platform": "HackerRank",
+      "type": "Skill Certification",
+      "date": "Mar 15, 2026",
+      "description": "Verified HackerRank Certificate of Accomplishment for passing the CSS (Basic) skill certification test in styling, layout, and responsive rules.",
+      "image": new URL("images/certificates/css-certificate.png", portfolioRoot).href,
+      "url": new URL("css certificate.pdf", portfolioRoot).href
+    },
+    {
+      "title": "AI for Brainstorming and Planning",
+      "platform": "Google · Coursera",
+      "type": "Course Certificate",
+      "date": "Mar 16, 2026",
+      "description": "Course certificate authorized by Google and offered through Coursera on structured ideation, prompt workflows, and project planning with generative AI.",
+      "image": new URL("images/certificates/ai-brainstorming.png", portfolioRoot).href,
+      "url": new URL("Ai for brainstroming.pdf", portfolioRoot).href
+    },
+    {
+      "title": "AI for Data Analysis",
+      "platform": "Google · Coursera",
+      "type": "Course Certificate",
+      "date": "Mar 17, 2026",
+      "description": "Course certificate authorized by Google and offered through Coursera focused on AI-assisted data cleaning, exploratory analysis, and visual insights.",
+      "image": new URL("images/certificates/ai-data-analysis.png", portfolioRoot).href,
+      "url": new URL("Ai for data analysis.pdf", portfolioRoot).href
+    },
+    {
+      "title": "AI for Research and Insights",
+      "platform": "Google · Coursera",
+      "type": "Course Certificate",
+      "date": "Mar 23, 2026",
+      "description": "Course certificate authorized by Google and offered through Coursera on synthesizing sources, accelerating research, and extracting actionable insights using AI.",
+      "image": new URL("images/certificates/ai-research-insights.png", portfolioRoot).href,
+      "url": new URL("Ai for research and insight.pdf", portfolioRoot).href
+    },
+    {
+      "title": "AI for Content Creation",
+      "platform": "Google · Coursera",
+      "type": "Course Certificate",
+      "date": "Mar 23, 2026",
+      "description": "Course certificate authorized by Google and offered through Coursera covering AI-assisted content ideation, drafting, and multimedia production.",
+      "image": new URL("images/certificates/ai-content-creation.png", portfolioRoot).href,
+      "url": new URL("AI for Content creation.pdf", portfolioRoot).href
+    },
+    {
+      "title": "AI for Writing and Communicating",
+      "platform": "Google · Coursera",
+      "type": "Course Certificate",
+      "date": "Mar 23, 2026",
+      "description": "Course certificate authorized by Google and offered through Coursera on crafting clear, audience-tailored writing and professional communication with AI.",
+      "image": new URL("images/certificates/ai-communication.png", portfolioRoot).href,
+      "url": new URL("ai for communication.pdf", portfolioRoot).href
+    },
+    {"title": "Java Programming", "platform": "Upcoming", "type": "In Progress", "date": "Soon", "description": "Advanced Java programming certification currently in progress.", "url": "#"},
+    {"title": "Full Stack Development", "platform": "Upcoming", "type": "In Progress", "date": "Soon", "description": "Comprehensive full-stack web engineering certification in progress.", "url": "#"},
+    {"title": "Agentic AI", "platform": "Upcoming", "type": "In Progress", "date": "Soon", "description": "LLM task frameworks and multi-agent systems certification in progress.", "url": "#"}
   ]
 };
